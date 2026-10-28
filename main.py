@@ -1,4 +1,7 @@
-def
+def träffbokning():
+    print("Du har valt att skapa en träff.")
+    namn = input("Vad vill du att träffen ska heta?: ")
+
 
 def main():
     try:
@@ -12,7 +15,7 @@ def main():
         return
     match val:
         case 1:
-            print("Du har valt att skapa en träff.")
+            träffbokning()
         case 2:
             print("Du har valt att ange när du kan.")
         case 3:
