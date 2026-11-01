@@ -1,3 +1,15 @@
-hej;spencer;31/10/2026 - 10:30
 möte;spencer;31/10/2026 - 10:30
-möte;spencer;00/00/0000 - 00:00
+möte;vendela;31/10/2026 - 10:30
+möte;erik;31/10/2026 - 10:30
+möte;anna;01/11/2026 - 14:00
+möte;spencer;01/11/2026 - 14:00
+möte;vendela;02/11/2026 - 09:00
+hej;spencer;31/10/2026 - 10:30
+hej;vendela;31/10/2026 - 10:30
+hej;anna;05/11/2026 - 18:00
+piknik;vendela;07/11/2026 - 12:00
+piknik;erik;07/11/2026 - 12:00
+piknik;spencer;07/11/2026 - 12:00
+piknik;anna;08/11/2026 - 12:00
+möte;s;31/10/2026 - 10:30
+möte;s;02/11/2026 - 09:00
