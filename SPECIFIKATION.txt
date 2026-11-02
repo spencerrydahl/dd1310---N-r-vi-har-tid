@@ -1,0 +1,97 @@
+Titel: När vi har tid
+Uppgifts nr: 111
+Författare: Spencer Rydahl
+Datum: 10/11 - 2026
+
+
+BESKRIVNING AV UPPGIFTEN:
+När flera personer ska träffas samtidigt är det inte alltid lätt att hitta 
+den tid som passar alla. Uppgiften går ut på att skriva ett program som låter 
+flera personer välja när de kan träffas genom att komma med förslag på tider 
+och sedan hitta vilka tider som gruppen gemensamt är lediga och kan umgås. 
+Man ska kunna komma med förslag på träffar, ange vilka tider man är tillgänglig, 
+be programmet summera vilken tid som passar bäst, samt avsluta. Vid avlsut 
+ska all ny data sparas på fil mellan körningar.
+
+#------Klasser------------
+
+
+En klass som sammanställer träffnamnet och dess förslagna tider i en lista:
+    namn - Namnet på träffen, av datatypen float.
+    tider - Förslag på tiderna, av datatypen list.
+
+class Träff():
+    def __init__(self, namn, tider):
+        """Skapar en ny träff.
+        inparametrar: self, namn (str), tider (list)"""
+        self.namn = namn
+        self.tider = tider
+
+    def till_rad(self):
+    """Returnerar en lista som beskriver träff informationen.
+    Inparameter: self
+    Returnerar: en lista som beskriver träff informationen."""
+        return self.namn + ";" + ",".join(self.tider)
+
+
+#------Funktioner------------
+
+def skapa_träff():
+    """Skapar en träff med förslagna tider.
+    Inparametrar: None
+    Returnerar: ny_träff (Träff objekt)"""
+    pass
+
+def ange_tid():
+    """Låter användaren svara på förslagna träffar.
+    Inparametrar: None
+    Returnerar: None"""
+    pass
+
+def summering():
+    """Ger den bästa tiden för ett visst träff förslag.
+    Inparametrar: None
+    Returnerar: None"""
+    pass
+
+def spara(ny_träff):
+    """Sparar returvärdet från skapa_träff() till träffar.txt.
+    Inparametrar: ny_träff (Träff objekt)
+    Returnerar: None
+
+def välj_träff():
+    """Läser från träffar.txt och användaren väljer vilken träff att svara på.
+    Inparametrar: None
+    Returnerar: vald_rad
+
+#Huvudprogram
+def huvudprogram():
+    """Algoritm:
+    1. Hälsar användaren välkommen
+    2. Presenterar en meny
+    3. Låter användaren välja ett menyval eller avsluta programmet
+    4. Om användaren inte väljer alternativet avsluta uförs de valda menyvalet
+    5. Programmet upprepar steg 2-4, till användaren väljer avsluta
+    6. Programmet sparar till fil och avslutar.
+    """
+    pass
+
+#------Tidsplan------------
+Vecka 44: Välja uppgift och skriva en grundlig specifikationen.
+
+Vecka 45: Skriva ett kodskelett och förfina specifikationen efter 
+eventuella hinder. Se till att koden förljer instruktionerna och 
+innehåller lämpliga klasser och funktioner.
+
+Vecka 46: Lämna in och redovisa specifikationen samt börja jobba 
+på felhanteringen.
+
+Vecka 47: Redovisa prototyp 1. Inför ett ja/nej/kanske alternativ 
+som val och lägg till en ägare till varje träff så att man bara 
+kan summera sina egna träffar. 
+
+Vecka 48-49: Bli klar med samltiga extrauppgifter utom A-kravet. 
+Redovisa prototyp 2. 
+
+Vecka 50-51: Göra klar användargränssnittet för programmet. Lämna 
+in och redovisa programmet. 
