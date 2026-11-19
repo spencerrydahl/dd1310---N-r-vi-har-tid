@@ -1,119 +1,120 @@
+import datetime as dt
 from träffar import Träff
 
-def välj_träff():
-    rader = []
+def uppladdning_träffar():
+    träffar = {}
     with open("träffar.txt", "r") as fil:
         for rad in fil:
             rad = rad.strip()
             delar = rad.replace(";", ",").split(",")
-            rader.append(delar)
+            i = 1
+            tider = []
+            while i < len(delar):
+                tider.append(delar[i])
+                träffar[delar[0]] = tider
+                i += 1
+    return träffar
+
+def uppladdning_svar():
+    svar = []
+    with open("svar.txt", "r") as fil:
+        for rad in fil:
+            rad = rad.strip()
+            delar = rad.split(";")
+            svar.append(delar)
+    return svar
+
+def välj_träff(träffar):
+    if len(träffar) == 0:
+        print("Det finns inga träffar än.")
+        return None
+
+    namnlista = list(träffar)
     i = 0
-    while i < len(rader):
-        print(f"{i+1}. {rader[i][0]}")
+    while i < len(träffar):
+        print(f"{i+1}. {namnlista[i]}")
         i += 1
-    val_av_träff = int(input("Skriv siffran bakom den träffen du vill välja?: "))
-    vald_rad = rader[val_av_träff - 1]
-    return vald_rad
+    while True:
+            try:
+                val = int(input("Skriv siffran bakom den träffen du vill välja?: "))
+            except ValueError or IndexError:
+                print("Ogiltigt val. Vänligen välj ett nummer")
+                continue
+            if val < 1 or val > len(namnlista):
+                print("Ogiltigt val. Vänligen välj ett nummer mellan 1 och", len(namnlista))
+            else:
+                return namnlista[val - 1]
+
 
 def godkännd_tid(tid):
-    """https://www.programmerapython.se/array/"""
-    if len(tid) != 18:
-        return False
-    elif tid[2:5] != "/":
-        return False
-    elif tid[10:12] != " ":
-        return False
-    elif tid[15] != ":":
-        return False
-
-    dag = tid[0:2]
-    månad = tid[3:5]
-    år = tid[6:10]
-    timme = tid[13:15]
-    minut = tid[16:18]
-
-    if not (dag.isdigit() or månad.isdigit() or år.isdigit()
-            or timme.isdigit() or minut.isdigit()):
-        return False
-    elif (int(dag) > 31 or int(månad) > 12 or int(år) > 3000 or 
-          int(år) < 2026 or int(timme) > 23 or int(minut) > 59):
+    """https://www.geeksforgeeks.org/python/isoformat-to-datetime-python/"""
+    if tid < dt.datetime.now():
         return False
 
     return True
 
-def skapa_träff():
+
+def skapa_träff(träffar):
     print("Du har valt att skapa en träff.")
     träff_namn = input("Vad vill du att träffen ska heta?: ")
     while True:
         try:
-            antal_förslag = int(input("Hur många förslag på tider har du?: "))
+            antal_tider = int(input("Hur många förslag på tider har du?: "))
             break
         except ValueError:
             print("Ogiltigt val. Vänligen välj ett nummer")
     i = 0
     tider = []
-    while i < antal_förslag:
-        tid = input("Skriv en av tiderna här i formen dd/mm/yyyy - hh:mm?: ")
-        if godkännd_tid(tid) == True:
-            tider.append(tid)
-            i += 1
-            break
-        else:
+    while i < antal_tider:
+        text = input("Skriv en av tiderna här i formen yyyy-mm-dd hh:mm?: ")
+        try:
+            tid = dt.datetime.strptime(text, "%Y-%m-%d %H:%M")
+        except ValueError:
             print("Du skrev datum eller tid i fel format")
-            break
-
+        if godkännd_tid(tid) == True:
+            tider.append(tid.strftime("%Y-%m-%d %H:%M"))
+            i += 1
 
     ny_träff = Träff(träff_namn, tider)
-    return ny_träff
+    träffar[träff_namn] = tider
 
-def ange_tid():
+
+def ange_tid(träffar, svar):
     print("Du har valt att ange när du kan.")
     namn = input("Vad heter du?: ")
-    vald_rad = välj_träff()
-    i = 1
-    while i < len(vald_rad):
-        tidkontroll = input("Kan du träffas vid följande datum och tid: " + vald_rad[i] + "?\n Svara antingen ja eller nej: ")
-        with open("svar.txt", "a") as fil:
-            if tidkontroll == "ja":
-                fil.write(f"{vald_rad[0]};{namn};{vald_rad[i]}\n")
-        i += 1
+    träff = välj_träff(träffar)
+    if träff is None:
+        return
 
-def summering():
-    print("Du har valt att summera träffar.")
-    vald_rad = välj_träff()
-    tider_och_namn = {}
-    with open("svar.txt", "r") as fil:
-        for rad in fil:
-            delar = rad.split(";")
-            träff, namn, tid = delar
-            if träff == vald_rad[0]:
-                if tid not in tider_och_namn:
-                    tider_och_namn[tid] = []
-                tider_och_namn[tid].append(namn)
-    antal_ja = 0
-    bästa_tiden = ""
-    for tid in tider_och_namn:
-        antal = len(tider_och_namn[tid])
-        if antal > antal_ja:
-            antal_ja = antal
-            bästa_tiden = tid
-    if bästa_tiden == "":
+    for tid_text in träffar[träff]:
+        tidkontroll = input(f"Kan du träffas vid: {tid_text} ?\n Svara ja eller nej: ")
+        if tidkontroll.strip().lower() == "ja":
+            svar.append([träff, namn, tid_text])
+
+def summering(träffar, svar):
+    print("Du har valt att summera träffar.\nVilken träff vill du summera?")
+    summering_val = välj_träff(träffar)
+    vald = Träff(summering_val, träffar[summering_val])
+    slutsats = vald.bästa_tid(svar)
+    if slutsats[0] == "":
         print("Ingen har svarat på denna träff")
     else:
-        print(f"Bästa tiden: {bästa_tiden}\nDe som kan: {tider_och_namn[bästa_tiden]}")
+        print(f"Bästa tiden: {slutsats[0]}\nDe som kan: {slutsats[1]}")
 
 
-
-
-def spara(träffar):
-    with open("träffar.txt", "a") as fil:
-        for träff in träffar:
-            rad = träff.till_rad()
-            fil.write(rad + "\n")
-
+def spara_träffar(träffar):
+    with open("träffar.txt", "w") as fil:
+        for namn in träffar:
+            fil.write(namn + "," + ",".join(träffar[namn]) + "\n")
+        
+def spara_svar(svar):
+    with open("svar.txt", "w") as fil:
+        for rad in svar:
+            fil.write(";".join(rad) + "\n")
 
 def huvudprogram():
-    träffar = []
+    träffar = uppladdning_träffar()
+    svar = uppladdning_svar()
     while True:
         try:
             val = int(input("Hej! Nedan kan du välja nummret du vill ha: \n"
@@ -126,15 +127,15 @@ def huvudprogram():
             continue
         match val:
             case 1:
-                ny_träff = skapa_träff()
-                träffar.append(ny_träff)
+                ny_träff = skapa_träff(träffar)
             case 2:
-                ange_tid()
+                ange_tid(träffar, svar)
             case 3:
-                summering()
+                summering(träffar, svar)
             case 4:
                 print("Programmet avslutas och sparas.")
-                spara(träffar)
+                spara_träffar(träffar)
+                spara_svar(svar)
                 break
             case _:
                 print("Ogiltligt val")

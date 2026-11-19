@@ -15,64 +15,97 @@ ska all ny data sparas på fil mellan körningar.
 
 #------Klasser------------
 
-
 En klass som sammanställer träffnamnet och dess förslagna tider i en lista:
-    namn - Namnet på träffen, av datatypen float.
+    namn - Namnet på träffen, av datatypen str.
     tider - Förslag på tiderna, av datatypen list.
 
 class Träff():
     def __init__(self, namn, tider):
         """Skapar en ny träff.
-        inparametrar: self, namn (str), tider (list)"""
+        Inparametrar: self, namn (str), tider (list)"""
         self.namn = namn
         self.tider = tider
 
     def till_rad(self):
     """Returnerar en lista som beskriver träff informationen.
     Inparameter: self
-    Returnerar: en lista som beskriver träff informationen."""
-        return self.namn + ";" + ",".join(self.tider)
+    Returnerar: En lista som beskriver träff informationen."""
+    pass
 
+    def bästa_tid(self, svar):
+    """Summerar tiderna och bestämmer den träff som är bäst lämpad för gruppen.
+    Inparametrar: self, svar (list)
+    Returnerar: En lista som beskriver summeringen (list)"""
+    pass
 
 #------Funktioner------------
 
-def skapa_träff():
-    """Skapar en träff med förslagna tider.
+def uppladdning_svar():
+    """Laddar in den sparade informationen 
+    från filerna svar.txt.
     Inparametrar: None
+    Returnerar: svar (list)"""
+    pass
+
+def uppladdning_träffar():
+    """Laddar in den sparade informationen 
+    från filerna träffar.txt.
+    Inparametrar: None
+    Returnerar: träffar (dict)"""
+    pass
+
+def skapa_träff(träffar):
+    """Skapar en träff med förslagna tider.
+    Inparametrar: träffar (dict)
     Returnerar: ny_träff (Träff objekt)"""
     pass
 
-def ange_tid():
+def ange_tid(träffar, svar):
     """Låter användaren svara på förslagna träffar.
-    Inparametrar: None
+    Inparametrar: träffar (dict), svar (list)
     Returnerar: None"""
     pass
 
-def summering():
+def summering(träffar, svar):
     """Ger den bästa tiden för ett visst träff förslag.
-    Inparametrar: None
+    Inparametrar: träffar (dict), svar (list)
     Returnerar: None"""
     pass
 
-def spara(ny_träff):
-    """Sparar returvärdet från skapa_träff() till träffar.txt.
-    Inparametrar: ny_träff (Träff objekt)
-    Returnerar: None
+def spara_träffar(träffar):
+    """Sparar alla förslagna träffar i träffar.txt
+    Inparametrar: träffar (dict)
+    Returnerar: None"""
+    pass
 
-def välj_träff():
+def spara_svar(svar):
+    """Spara alla svar på förslagna träffar i svar.txt
+    Inparametrar: svar (list)
+    Returnerar: None"""
+    pass
+
+def välj_träff(träffar):
     """Läser från träffar.txt och användaren väljer vilken träff att svara på.
-    Inparametrar: None
-    Returnerar: vald_rad
+    Inparametrar: träffar (dict)
+    Returnerar: den valda träffen (Träff-objekt), eller None om det inte finns några träffar"""
+    pass
+
+def godkännd_tid(tid):
+    """Läser om den angivna tiden är skrivet enligt riktlinjerna för programmet.
+    Inparametrar: tid (datetime)
+    Returnerar: True eller False (Bool)"""
+    pass
 
 #Huvudprogram
 def huvudprogram():
     """Algoritm:
     1. Hälsar användaren välkommen
-    2. Presenterar en meny
-    3. Låter användaren välja ett menyval eller avsluta programmet
-    4. Om användaren inte väljer alternativet avsluta uförs de valda menyvalet
-    5. Programmet upprepar steg 2-4, till användaren väljer avsluta
-    6. Programmet sparar till fil och avslutar.
+    2. Läser in filerna med träffar och svar.
+    3. Presenterar en meny
+    4. Låter användaren välja ett menyval eller avsluta programmet
+    5. Om användaren inte väljer alternativet avsluta uförs de valda menyvalet
+    6. Programmet upprepar steg 2-4, till användaren väljer avsluta
+    7. Programmet sparar till fil och avslutar.
     """
     pass
 
@@ -80,7 +113,7 @@ def huvudprogram():
 Vecka 44: Välja uppgift och skriva en grundlig specifikationen.
 
 Vecka 45: Skriva ett kodskelett och förfina specifikationen efter 
-eventuella hinder. Se till att koden förljer instruktionerna och 
+eventuella hinder. Se till att koden följer instruktionerna samt 
 innehåller lämpliga klasser och funktioner.
 
 Vecka 46: Lämna in och redovisa specifikationen samt börja jobba 
@@ -90,7 +123,7 @@ Vecka 47: Redovisa prototyp 1. Inför ett ja/nej/kanske alternativ
 som val och lägg till en ägare till varje träff så att man bara 
 kan summera sina egna träffar. 
 
-Vecka 48-49: Bli klar med samltiga extrauppgifter utom A-kravet. 
+Vecka 48-49: Bli klar med samtliga extrauppgifter utom A-kravet. 
 Redovisa prototyp 2. 
 
 Vecka 50-51: Göra klar användargränssnittet för programmet. Lämna 
