@@ -7,12 +7,7 @@ def uppladdning_träffar():
         for rad in fil:
             rad = rad.strip()
             delar = rad.replace(";", ",").split(",")
-            i = 1
-            tider = []
-            while i < len(delar):
-                tider.append(delar[i])
-                träffar[delar[0]] = tider
-                i += 1
+            träffar[delar[1]] = Träff(delar[1], delar[2:], delar[0])
     return träffar
 
 def uppladdning_svar():
@@ -39,7 +34,7 @@ def välj_träff(träffar):
                 val = int(input("Skriv siffran bakom den träffen du vill välja?: "))
             except ValueError or IndexError:
                 print("Ogiltigt val. Vänligen välj ett nummer")
-                continue
+                break
             if val < 1 or val > len(namnlista):
                 print("Ogiltigt val. Vänligen välj ett nummer mellan 1 och", len(namnlista))
             else:
@@ -54,7 +49,8 @@ def godkännd_tid(tid):
     return True
 
 
-def skapa_träff(träffar):
+def skapa_träff(träffar, användare):
+    skapare = användare
     print("Du har valt att skapa en träff.")
     träff_namn = input("Vad vill du att träffen ska heta?: ")
     while True:
@@ -63,6 +59,7 @@ def skapa_träff(träffar):
             break
         except ValueError:
             print("Ogiltigt val. Vänligen välj ett nummer")
+            continue
     i = 0
     tider = []
     while i < antal_tider:
@@ -75,37 +72,43 @@ def skapa_träff(träffar):
             tider.append(tid.strftime("%Y-%m-%d %H:%M"))
             i += 1
 
-    ny_träff = Träff(träff_namn, tider)
-    träffar[träff_namn] = tider
+    träffar[träff_namn] = Träff(träff_namn, tider, skapare)
 
 
-def ange_tid(träffar, svar):
+def ange_tid(träffar, svar, användare):
     print("Du har valt att ange när du kan.")
-    namn = input("Vad heter du?: ")
     träff = välj_träff(träffar)
     if träff is None:
         return
-
-    for tid_text in träffar[träff]:
-        tidkontroll = input(f"Kan du träffas vid: {tid_text} ?\n Svara ja eller nej: ")
+    
+    for tid in träffar[träff].tider:
+        tidkontroll = input(f"Kan du träffas vid: {tid} ?\n Svara ja eller nej: ")
         if tidkontroll.strip().lower() == "ja":
-            svar.append([träff, namn, tid_text])
+            svar.append([träff, användare, tid])
+        elif not tidkontroll.strip().lower() == "nej":
+            print("Felaktigt svar räknas som nej")
 
-def summering(träffar, svar):
-    print("Du har valt att summera träffar.\nVilken träff vill du summera?")
+def summering(träffar, svar, användare):
+    print("Du har valt att summera träffar")
     summering_val = välj_träff(träffar)
-    vald = Träff(summering_val, träffar[summering_val])
-    slutsats = vald.bästa_tid(svar)
-    if slutsats[0] == "":
-        print("Ingen har svarat på denna träff")
+
+    if summering_val is None:
+        return
+    vald = träffar[summering_val]
+    if användare == vald.skapare:
+        slutsats = vald.bästa_tid(svar)
+        if slutsats[0] == "":
+            print("Ingen har svarat på denna träff")
+        else:
+            print(f"Bästa tiden: {slutsats[0]}\nDe som kan: {slutsats[1]}")
     else:
-        print(f"Bästa tiden: {slutsats[0]}\nDe som kan: {slutsats[1]}")
+        print("Endast den som skapat träffen kan summera den.")
 
 
 def spara_träffar(träffar):
     with open("träffar.txt", "w") as fil:
-        for namn in träffar:
-            fil.write(namn + "," + ",".join(träffar[namn]) + "\n")
+        for träff in träffar.values():
+            fil.write(träff.till_rad() + "\n")
         
 def spara_svar(svar):
     with open("svar.txt", "w") as fil:
@@ -115,9 +118,10 @@ def spara_svar(svar):
 def huvudprogram():
     träffar = uppladdning_träffar()
     svar = uppladdning_svar()
+    användare = input("Hej och vällkommen till bokningsprogrammet!\nVad heter du?: ")
     while True:
         try:
-            val = int(input("Hej! Nedan kan du välja nummret du vill ha: \n"
+            val = int(input("Välj ett alternativ 1-4: \n"
                             "1. Skapa en träff\n"
                             "2. Svara på förfrångningar\n"
                             "3. Summera träffarna\n"
@@ -127,11 +131,11 @@ def huvudprogram():
             continue
         match val:
             case 1:
-                ny_träff = skapa_träff(träffar)
+                ny_träff = skapa_träff(träffar, användare)
             case 2:
-                ange_tid(träffar, svar)
+                ange_tid(träffar, svar, användare)
             case 3:
-                summering(träffar, svar)
+                summering(träffar, svar, användare)
             case 4:
                 print("Programmet avslutas och sparas.")
                 spara_träffar(träffar)

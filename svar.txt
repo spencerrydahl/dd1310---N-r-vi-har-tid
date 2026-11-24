@@ -1,15 +1,9 @@
-möte;spencer;31/10/2026 - 10:30
-möte;vendela;31/10/2026 - 10:30
-möte;erik;31/10/2026 - 10:30
-möte;anna;01/11/2026 - 14:00
-möte;spencer;01/11/2026 - 14:00
-möte;vendela;02/11/2026 - 09:00
-hej;spencer;31/10/2026 - 10:30
-hej;vendela;31/10/2026 - 10:30
-hej;anna;05/11/2026 - 18:00
-piknik;vendela;07/11/2026 - 12:00
-piknik;erik;07/11/2026 - 12:00
-piknik;spencer;07/11/2026 - 12:00
-piknik;anna;08/11/2026 - 12:00
-möte;Vilmer;01/11/2026 - 14:00
-möte;Vilmer;02/11/2026 - 09:00
+Fika;Erik;2026-11-25 14:30
+Fika;Spencer;2026-11-25 14:30
+Fika;Spencer;2026-11-27 16:00
+Fika;Erik;2026-11-26 10:00
+Pluggstuga;Anna;2026-11-28 13:00
+Pluggstuga;Spencer;2026-11-28 13:00
+Pluggstuga;Anna;2026-11-24 18:00
+Fika;ida;2026-11-25 14:30
+Fika;ida;2026-11-26 10:00

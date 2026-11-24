@@ -1,14 +1,12 @@
 class Träff:
-    def __init__(self, träffnamn, tider):
+    def __init__(self, träffnamn, tider, skapare):
         self.namn = träffnamn
         self.tider = tider
+        self.skapare = skapare
 
     def till_rad(self):
         """https://www.w3schools.com/python/python_datetime.asp"""
-        rad = self.namn
-        for tid in self.tider:
-            rad += "," + tid.strftime("%Y-%m-%d %H:%M")
-        return rad
+        return self.namn + self.skapare + "," + ",".join(self.tider)
 
     def bästa_tid(self, svar):
             tider_och_namn = {}
