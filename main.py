@@ -1,18 +1,21 @@
 import datetime as dt
 from träffar import Träff
 
+SVAR = "svar.txt"
+TRAFFAR = "träffar.txt"
+
 def uppladdning_träffar():
     träffar = {}
-    with open("träffar.txt", "r") as fil:
+    with open(TRAFFAR, "r") as fil:
         for rad in fil:
             rad = rad.strip()
-            delar = rad.replace(";", ",").split(",")
+            delar = rad.replace(";" , ",").split(",")
             träffar[delar[1]] = Träff(delar[1], delar[2:], delar[0])
     return träffar
 
 def uppladdning_svar():
     svar = []
-    with open("svar.txt", "r") as fil:
+    with open(SVAR, "r") as fil:
         for rad in fil:
             rad = rad.strip()
             delar = rad.split(";")
@@ -68,6 +71,7 @@ def skapa_träff(träffar, användare):
             tid = dt.datetime.strptime(text, "%Y-%m-%d %H:%M")
         except ValueError:
             print("Du skrev datum eller tid i fel format")
+            continue
         if godkännd_tid(tid) == True:
             tider.append(tid.strftime("%Y-%m-%d %H:%M"))
             i += 1
@@ -104,14 +108,18 @@ def summering(träffar, svar, användare):
     else:
         print("Endast den som skapat träffen kan summera den.")
 
+def byt_användare(användare):
+    ny_användare = input("Vad heter den nya användaren?:")
+    return ny_användare
+
 
 def spara_träffar(träffar):
-    with open("träffar.txt", "w") as fil:
+    with open(TRAFFAR, "w") as fil:
         for träff in träffar.values():
             fil.write(träff.till_rad() + "\n")
         
 def spara_svar(svar):
-    with open("svar.txt", "w") as fil:
+    with open(SVAR, "w") as fil:
         for rad in svar:
             fil.write(";".join(rad) + "\n")
 
@@ -121,13 +129,14 @@ def huvudprogram():
     användare = input("Hej och vällkommen till bokningsprogrammet!\nVad heter du?: ")
     while True:
         try:
-            val = int(input("Välj ett alternativ 1-4: \n"
+            val = int(input("Välj ett alternativ 1-5: \n"
                             "1. Skapa en träff\n"
                             "2. Svara på förfrångningar\n"
                             "3. Summera träffarna\n"
-                            "4. Avlsuta och spara programmet\n"))
+                            "4. Byt användare\n"
+                            "5. Avlsuta och spara programmet\n"))
         except ValueError:
-            print("Ogiltigt val. Vänligen välj ett nummer mellan 1 och 4.")
+            print("Ogiltigt val. Vänligen välj ett nummer mellan 1 och 5.")
             continue
         match val:
             case 1:
@@ -137,6 +146,9 @@ def huvudprogram():
             case 3:
                 summering(träffar, svar, användare)
             case 4:
+                användare = byt_användare(användare)
+                print("Hej " + användare + "!")
+            case 5:
                 print("Programmet avslutas och sparas.")
                 spara_träffar(träffar)
                 spara_svar(svar)
