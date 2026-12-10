@@ -5,8 +5,7 @@ SVAR = "svar.txt"
 TRAFFAR = "träffar.txt"
 
 def uppladdning_träffar():
-    """
-    Läser in träffarna från filen.
+    """Läser in träffarna från filen.
     Inparametrar: Inga
     Returnerar: Dictionary med träffens namn (str) som nyckel och Träff-objekt som värde
     """
@@ -23,8 +22,7 @@ def uppladdning_träffar():
 
 
 def uppladdning_svar():
-    """
-    Läser in träffarna från filen.
+    """Läser in svar från filen.
     Inparametrar: Inga
     Returnerar: Lista med svar, där varje svar är [träff, namn, tid, poäng] som strängar
     """
@@ -133,7 +131,7 @@ def skapa_träff(träffar, användare):
 
 
 def ange_tid(träffar, svar, användare):
-    """Låter användaraen svara ja, nej eller kanske på en träffs tider.
+    """Låter användaren svara ja, nej eller kanske på en träffs tider.
     Inparametrar: träffar (dict), svar (list), användare (str)
     Returnerar: inget
     """
@@ -154,7 +152,7 @@ def ange_tid(träffar, svar, användare):
 
 def summering(träffar, svar, användare):
     """Skriver ut bästa tiden för en träff, om användaren skapat den.
-    Inparamterar: träffar (dict), svar (list), användare (str)
+    Inparameterar: träffar (dict), svar (list), användare (str)
     returnerar: inget
     """
     print("Du har valt att summera träffar")
@@ -200,7 +198,7 @@ def huvudprogram():
                             "4. Byt användare\n"
                             "5. Avsluta och spara programmet\n"))
         except ValueError:
-            print("Ogiltligt val. Vänligen välj ett nummer mellan 1 och 5.")
+            print("Ogiltigt val. Vänligen välj ett nummer mellan 1 och 5.")
             continue
         match val:
             case 1:
@@ -210,7 +208,7 @@ def huvudprogram():
             case 3:
                 summering(träffar, svar, användare)
             case 4:
-                användare = byt_användare(användare)
+                användare = byt_användare()
                 print("Hej " + användare + "!")
             case 5:
                 print("Programmet avslutas och sparas.")
@@ -218,7 +216,7 @@ def huvudprogram():
                 spara_svar(svar)
                 break
             case _:
-                print("Ogiltligt val")
+                print("Ogiltigt val")
                 continue
 if __name__ == "__main__":
     huvudprogram()
