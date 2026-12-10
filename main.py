@@ -117,15 +117,17 @@ def skapa_träff(träffar, användare):
     i = 0
     tider = []
     while i < antal_tider:
-        text = input("Skriv en av tiderna här i formen yyyy-mm-dd hh:mm?: ")
+        tid_text = input("Skriv en av tiderna här i formen yyyy-mm-dd hh:mm?: ")
         try:
-            tid = dt.datetime.strptime(text, "%Y-%m-%d %H:%M")
+            tid = dt.datetime.strptime(tid_text, "%Y-%m-%d %H:%M")
         except ValueError:
             print("Du skrev datum eller tid i fel format")
             continue
         if godkännd_tid(tid) == True:
             tider.append(tid.strftime("%Y-%m-%d %H:%M"))
             i += 1
+        else:
+            print("Tiden har redan passerat")
 
     träffar[träff_namn] = Träff(träff_namn, tider, skapare)
 
@@ -136,16 +138,16 @@ def ange_tid(träffar, svar, användare):
     Returnerar: inget
     """
     print("Du har valt att ange när du kan.")
-    träff = välj_träff(träffar)
-    if träff is None:
+    träff_namn = välj_träff(träffar)
+    if träff_namn is None:
         return
     
-    for tid in träffar[träff].tider:
+    for tid in träffar[träff_namn].tider:
         tidkontroll = input(f"Kan du träffas vid: {tid} ?\n Svara ja, nej eller kanske: ")
         if tidkontroll.strip().lower() == "ja":
-            svar.append([träff, användare, tid, "2"])
+            svar.append([träff_namn, användare, tid, "2"])
         elif tidkontroll.strip().lower() == "kanske":
-            svar.append([träff, användare, tid, "1"])
+            svar.append([träff_namn, användare, tid, "1"])
         elif not tidkontroll.strip().lower() == "nej":
             print("Felaktigt svar räknas som nej")
 
@@ -174,9 +176,9 @@ def summering(träffar, svar, användare):
         print("Endast den som skapat träffen kan summera den.")
 
 
-def byt_användare(användare):
+def byt_användare():
     """Frågar efter ett nytt användarnamn.
-    Inparametrar: användare (str)
+    Inparametrar: inget
     Returnerar det nya namnet (str)"""
     ny_användare = input("Vad heter den nya användaren?:")
     return ny_användare
@@ -188,17 +190,17 @@ def huvudprogram():
     Returnerar: inget"""
     träffar = uppladdning_träffar()
     svar = uppladdning_svar()
-    användare = input("Hej och vällkommen till bokningsprogrammet!\nVad heter du?: ")
+    användare = input("Hej och välkommen till bokningsprogrammet!\nVad heter du?: ")
     while True:
         try:
             val = int(input("Välj ett alternativ 1-5: \n"
                             "1. Skapa en träff\n"
-                            "2. Svara på förfrångningar\n"
+                            "2. Svara på förfrågningar\n"
                             "3. Summera träffarna\n"
                             "4. Byt användare\n"
-                            "5. Avlsuta och spara programmet\n"))
+                            "5. Avsluta och spara programmet\n"))
         except ValueError:
-            print("Ogiltigt val. Vänligen välj ett nummer mellan 1 och 5.")
+            print("Ogiltligt val. Vänligen välj ett nummer mellan 1 och 5.")
             continue
         match val:
             case 1:
