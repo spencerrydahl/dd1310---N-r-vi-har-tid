@@ -33,7 +33,7 @@ def uppladdning_svar():
         with open(SVAR, "r") as fil:
             for rad in fil:
                 rad = rad.strip()
-                delar = rad.split(";")
+                delar = rad.split("|")
                 svar.append(delar)
     except FileNotFoundError:
         pass
@@ -57,7 +57,7 @@ def spara_svar(svar):
     """
     with open(SVAR, "w") as fil:
         for rad in svar:
-            fil.write(";".join(rad) + "\n")
+            fil.write("|".join(rad) + "\n")
 
 
 def välj_träff(träffar):
