@@ -11,11 +11,14 @@ def uppladdning_träffar():
     Returnerar: Dictionary med träffens namn (str) som nyckel och Träff-objekt som värde
     """
     träffar = {}
-    with open(TRAFFAR, "r") as fil:
-        for rad in fil:
-            rad = rad.strip()
-            delar = rad.replace(";" , ",").split(",")
-            träffar[delar[1]] = Träff(delar[1], delar[2:], delar[0])
+    try:
+        with open(TRAFFAR, "r") as fil:
+            for rad in fil:
+                rad = rad.strip()
+                delar = rad.replace(";" , ",").split(",")
+                träffar[delar[1]] = Träff(delar[1], delar[2:], delar[0])
+    except FileNotFoundError:
+        pass
     return träffar
 
 
@@ -26,11 +29,14 @@ def uppladdning_svar():
     Returnerar: Lista med svar, där varje svar är [träff, namn, tid, poäng] som strängar
     """
     svar = []
-    with open(SVAR, "r") as fil:
-        for rad in fil:
-            rad = rad.strip()
-            delar = rad.split(";")
-            svar.append(delar)
+    try:
+        with open(SVAR, "r") as fil:
+            for rad in fil:
+                rad = rad.strip()
+                delar = rad.split(";")
+                svar.append(delar)
+    except FileNotFoundError:
+        pass
     return svar
 
 
