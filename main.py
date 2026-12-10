@@ -5,6 +5,11 @@ SVAR = "svar.txt"
 TRAFFAR = "träffar.txt"
 
 def uppladdning_träffar():
+    """
+    Läser in träffarna från filen.
+    Inparametrar: Inga
+    Returnerar: Dictionary med träffens namn (str) som nyckel och Träff-objekt som värde
+    """
     träffar = {}
     with open(TRAFFAR, "r") as fil:
         for rad in fil:
@@ -13,7 +18,13 @@ def uppladdning_träffar():
             träffar[delar[1]] = Träff(delar[1], delar[2:], delar[0])
     return träffar
 
+
 def uppladdning_svar():
+    """
+    Läser in träffarna från filen.
+    Inparametrar: Inga
+    Returnerar: Lista med svar, där varje svar är [träff, namn, tid, poäng] som strängar
+    """
     svar = []
     with open(SVAR, "r") as fil:
         for rad in fil:
@@ -22,10 +33,37 @@ def uppladdning_svar():
             svar.append(delar)
     return svar
 
+
+def spara_träffar(träffar):
+    """Sparar alla träffar till filen.
+    Inparametrar: träffar (dict)
+    Returnerar: inget
+    """
+    with open(TRAFFAR, "w") as fil:
+        for träff in träffar.values():
+            fil.write(träff.till_rad() + "\n")
+
+        
+def spara_svar(svar):
+    """Sparar alla svar till filen.
+    Inparametrar: svar (list)
+    Returnerar: inget
+    """
+    with open(SVAR, "w") as fil:
+        for rad in svar:
+            fil.write(";".join(rad) + "\n")
+
+
 def välj_träff(träffar):
+    """
+    Visar alla träffar och låter användaren välja en.
+    Inparametrar: träffar (dict)
+    Returnerar: namnet på vald träff (str) eller None om inga träffar finns än
+    """
     if len(träffar) == 0:
         print("Det finns inga träffar än.")
         return None
+
 
     namnlista = list(träffar)
     i = 0
@@ -45,7 +83,10 @@ def välj_träff(träffar):
 
 
 def godkännd_tid(tid):
-    """https://www.geeksforgeeks.org/python/isoformat-to-datetime-python/"""
+    """Kontrollerar att tiden inte passerat.
+    Inparametrar: tid(datetime)
+    Returnerar: True eller False
+    """
     if tid < dt.datetime.now():
         return False
 
@@ -53,6 +94,10 @@ def godkännd_tid(tid):
 
 
 def skapa_träff(träffar, användare):
+    """Skapar en ny träff och lägger till den i träffar.
+    Inparametrar: träffar (dict), användare (str)
+    Returnerar: inget
+    """
     skapare = användare
     print("Du har valt att skapa en träff.")
     träff_namn = input("Vad vill du att träffen ska heta?: ")
@@ -80,19 +125,30 @@ def skapa_träff(träffar, användare):
 
 
 def ange_tid(träffar, svar, användare):
+    """Låter användaraen svara ja, nej eller kanske på en träffs tider.
+    Inparametrar: träffar (dict), svar (list), användare (str)
+    Returnerar: inget
+    """
     print("Du har valt att ange när du kan.")
     träff = välj_träff(träffar)
     if träff is None:
         return
     
     for tid in träffar[träff].tider:
-        tidkontroll = input(f"Kan du träffas vid: {tid} ?\n Svara ja eller nej: ")
+        tidkontroll = input(f"Kan du träffas vid: {tid} ?\n Svara ja, nej eller kanske: ")
         if tidkontroll.strip().lower() == "ja":
-            svar.append([träff, användare, tid])
+            svar.append([träff, användare, tid, "2"])
+        elif tidkontroll.strip().lower() == "kanske":
+            svar.append([träff, användare, tid, "1"])
         elif not tidkontroll.strip().lower() == "nej":
             print("Felaktigt svar räknas som nej")
 
+
 def summering(träffar, svar, användare):
+    """Skriver ut bästa tiden för en träff, om användaren skapat den.
+    Inparamterar: träffar (dict), svar (list), användare (str)
+    returnerar: inget
+    """
     print("Du har valt att summera träffar")
     summering_val = välj_träff(träffar)
 
@@ -100,7 +156,10 @@ def summering(träffar, svar, användare):
         return
     vald = träffar[summering_val]
     if användare == vald.skapare:
-        slutsats = vald.bästa_tid(svar)
+        svar_tal = []
+        for träff, namn, tid, poäng in svar:
+            svar_tal.append([träff, namn, tid, int(poäng)])
+        slutsats = vald.bästa_tid(svar_tal)
         if slutsats[0] == "":
             print("Ingen har svarat på denna träff")
         else:
@@ -108,22 +167,19 @@ def summering(träffar, svar, användare):
     else:
         print("Endast den som skapat träffen kan summera den.")
 
+
 def byt_användare(användare):
+    """Frågar efter ett nytt användarnamn.
+    Inparametrar: användare (str)
+    Returnerar det nya namnet (str)"""
     ny_användare = input("Vad heter den nya användaren?:")
     return ny_användare
 
 
-def spara_träffar(träffar):
-    with open(TRAFFAR, "w") as fil:
-        for träff in träffar.values():
-            fil.write(träff.till_rad() + "\n")
-        
-def spara_svar(svar):
-    with open(SVAR, "w") as fil:
-        for rad in svar:
-            fil.write(";".join(rad) + "\n")
-
 def huvudprogram():
+    """Visar huvudmenyn och kör programmet till användaren avslutar.
+    Inparametrar: inget
+    Returnerar: inget"""
     träffar = uppladdning_träffar()
     svar = uppladdning_svar()
     användare = input("Hej och vällkommen till bokningsprogrammet!\nVad heter du?: ")
