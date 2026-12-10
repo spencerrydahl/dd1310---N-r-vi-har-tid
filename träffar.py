@@ -35,12 +35,12 @@ class Träff:
                 if tid not in tider_och_poäng:
                     tider_och_poäng[tid] = 0
                 tider_och_poäng[tid] += int(poäng)
-        antal_ja = 0
+        bästa_poäng = 0
         bästa_tiden = ""
         for tid in tider_och_namn:        
-            antal_träffar = tider_och_poäng[tid]
-            if antal_träffar > antal_ja:
-                antal_ja = antal_träffar
+            tidens_poäng = tider_och_poäng[tid]
+            if tidens_poäng > bästa_poäng:
+                bästa_poäng = tidens_poäng
                 bästa_tiden = tid
         if bästa_tiden == "":
             return [""]
