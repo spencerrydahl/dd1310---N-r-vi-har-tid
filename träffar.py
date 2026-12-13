@@ -12,7 +12,7 @@ class Träff:
         self.skapare = skapare
 
     def till_rad(self):
-        """Gör om träffen till en textrad som kan sparas i filen
+        """Gör om träffen till en textrad som kan sparas i filen.
         Inparametrar: self
         Returnerar: str med formen skapare;träffnamn;tiderna
         """
@@ -26,22 +26,28 @@ class Träff:
         """
         tider_och_namn = {}
         tider_och_poäng = {}
+
         for delar in svar:
             träff, namn, tid, poäng = delar
-            if träff == self.träffnamn:
-                if tid not in tider_och_namn:
+            if träff == self.träffnamn:         # Hoppar över svar till andra träffar, träff byts varje varv
+
+                if tid not in tider_och_namn:   # Lägger till namnet under tiden, med en ny lista första gången tiden dyker upp.
                     tider_och_namn[tid] = []
                 tider_och_namn[tid].append(namn)
+                
                 if tid not in tider_och_poäng:
                     tider_och_poäng[tid] = 0
                 tider_och_poäng[tid] += int(poäng)
+
         bästa_poäng = 0
         bästa_tiden = ""
-        for tid in tider_och_namn:        
+
+        for tid in tider_och_namn: 
             tidens_poäng = tider_och_poäng[tid]
             if tidens_poäng > bästa_poäng:
                 bästa_poäng = tidens_poäng
                 bästa_tiden = tid
+
         if bästa_tiden == "":
             return [""]
         return [bästa_tiden, tider_och_namn[bästa_tiden]]

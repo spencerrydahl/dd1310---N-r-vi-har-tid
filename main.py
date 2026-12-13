@@ -1,3 +1,10 @@
+"""
+Titel: När vi har tid
+Uppgifts nr. 111
+Författare: Spencer Rydahl
+Datum: 2026-12-14
+"""
+
 import datetime as dt
 from träffar import Träff
 
@@ -45,9 +52,9 @@ def spara_träffar(träffar):
     """
     with open(TRAFFAR, "w") as fil:
         for träff in träffar.values():
-            fil.write(träff.till_rad() + "\n")
+            fil.write(träff.till_rad() + "\n")      #Varje träffobjekt görs om till en textrad och skrivs till filen, en träff per rad.
 
-        
+
 def spara_svar(svar):
     """Sparar alla svar till filen.
     Inparametrar: svar (list)
@@ -77,7 +84,7 @@ def välj_träff(träffar):
     while True:
             try:
                 val = int(input("Skriv siffran bakom den träffen du vill välja?: "))
-            except ValueError or IndexError:
+            except ValueError:
                 print("Ogiltigt val. Vänligen välj ett nummer")
                 break
             if val < 1 or val > len(namnlista):
@@ -102,9 +109,18 @@ def skapa_träff(träffar, användare):
     Inparametrar: träffar (dict), användare (str)
     Returnerar: inget
     """
-    skapare = användare
     print("Du har valt att skapa en träff.")
-    träff_namn = input("Vad vill du att träffen ska heta?: ")
+    while True:
+        träff_namn = input("Vad vill du att träffen ska heta?: ").strip()
+        if träff_namn == "":
+            print("Namnet får inte vara tomt")
+        elif träff_namn in träffar:
+            print("Denna träff finns redan")
+        elif "," in träff_namn or ";" in träff_namn or "|" in träff_namn:
+            print("Namnet får inte innehålla , ; eller |")
+        else:
+            break
+
     while True:
         try:
             antal_tider = int(input("Hur många förslag på tider har du?: "))
@@ -127,7 +143,7 @@ def skapa_träff(träffar, användare):
         else:
             print("Tiden har redan passerat")
 
-    träffar[träff_namn] = Träff(träff_namn, tider, skapare)
+    träffar[träff_namn] = Träff(träff_namn, tider, användare)       #Läger in den nya träffen i träffar-dicten och skapar nytt objekt.
 
 
 def ange_tid(träffar, svar, användare):
@@ -140,7 +156,7 @@ def ange_tid(träffar, svar, användare):
     if träff_namn is None:
         return
     
-    for tid in träffar[träff_namn].tider:
+    for tid in träffar[träff_namn].tider:                                                       #Rabblar igenom tiderna i ett valt objekt.
         tidkontroll = input(f"Kan du träffas vid: {tid} ?\n Svara ja, nej eller kanske: ")
         if tidkontroll.strip().lower() == "ja":
             svar.append([träff_namn, användare, tid, "2"])
@@ -152,7 +168,7 @@ def ange_tid(träffar, svar, användare):
 
 def summering(träffar, svar, användare):
     """Skriver ut bästa tiden för en träff, om användaren skapat den.
-    Inparameterar: träffar (dict), svar (list), användare (str)
+    Inparametrar: träffar (dict), svar (list), användare (str)
     returnerar: inget
     """
     print("Du har valt att summera träffar")
@@ -162,9 +178,11 @@ def summering(träffar, svar, användare):
         return
     vald = träffar[summering_val]
     if användare == vald.skapare:
+
         svar_tal = []
-        for träff, namn, tid, poäng in svar:
+        for träff, namn, tid, poäng in svar:                  #Kopia av svar fast poängen är int.
             svar_tal.append([träff, namn, tid, int(poäng)])
+
         slutsats = vald.bästa_tid(svar_tal)
         if slutsats[0] == "":
             print("Ingen har svarat på denna träff")
@@ -177,7 +195,8 @@ def summering(träffar, svar, användare):
 def byt_användare():
     """Frågar efter ett nytt användarnamn.
     Inparametrar: inget
-    Returnerar det nya namnet (str)"""
+    Returnerar det nya namnet (str)
+    """
     ny_användare = input("Vad heter den nya användaren?:")
     return ny_användare
 
@@ -185,9 +204,11 @@ def byt_användare():
 def huvudprogram():
     """Visar huvudmenyn och kör programmet till användaren avslutar.
     Inparametrar: inget
-    Returnerar: inget"""
+    Returnerar: inget
+    """
     träffar = uppladdning_träffar()
     svar = uppladdning_svar()
+
     användare = input("Hej och välkommen till bokningsprogrammet!\nVad heter du?: ")
     while True:
         try:
@@ -202,7 +223,7 @@ def huvudprogram():
             continue
         match val:
             case 1:
-                ny_träff = skapa_träff(träffar, användare)
+                skapa_träff(träffar, användare)
             case 2:
                 ange_tid(träffar, svar, användare)
             case 3:
